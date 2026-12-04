@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f6fc;
+            margin: 20px;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #444;
+            font-size: 16px;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: navy;
+            text-align: center;
+        }
+
+        /* 4. Class Selector */
+        .course-box {
+            background-color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, p {
+            line-height: 1.5;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: darkgreen;
+        }
+
+        /* 7. Child Selector */
+        .course-box > p {
+            font-weight: bold;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: blue;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid teal;
+            padding: 8px;
+        }
+
+        /* 11. Pseudo-class Selectors */
+
+        button:hover {
+            background-color: darkgreen;
+            color: white;
+            cursor: pointer;
+        }
+
+        input:focus {
+            background-color: #fff8dc;
+            outline: 2px solid orange;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: blue;
+        }
+
+        li:nth-child(2) {
+            background-color: #e0f0ff;
+        }
+
+        a:hover {
+            color: red;
+        }
+
+        /* 12. Pseudo-elements */
+
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+            font-weight: bold;
+        }
+
+        .description::first-line {
+            text-decoration: underline;
+        }
+
+        h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        h2::after {
+            content: " ★";
+            color: orange;
+        }
+
+        .details {
+            background-color: #e8f5e9;
+            padding: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: teal;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        input, select {
+            margin: 8px 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Course Heading -->
+    <h1 id="main-heading">Course Information</h1>
+
+    <!-- Course Description -->
+    <div class="course-box">
+        <h2>Web Development</h2>
+
+        <p class="description">
+            Web Development is used to create websites and web applications.
+            It includes HTML, CSS and JavaScript.
+        </p>
+
+        <p>
+            This course helps students learn how to design webpages.
+        </p>
+    </div>
+
+    <div class="course-box">
+        <h2>Python Programming</h2>
+
+        <p class="description">
+            Python is a simple and popular programming language.
+            It is used in AI, machine learning and data science.
+        </p>
+
+        <p>
+            Students will learn basic programming concepts.
+        </p>
+    </div>
+
+    <!-- Course List -->
+    <h2>Available Courses</h2>
+
+    <ul>
+        <li>Web Development</li>
+        <li>Python Programming</li>
+        <li>Java Programming</li>
+        <li>Database Management</li>
+    </ul>
+
+    <!-- Student Details -->
+    <h2>Student Details</h2>
+
+    <div class="details">
+        <p>Name: Jahnavi Chanamallu</p>
+        <p>Department: Computer Science</p>
+        <p>Year: Final Year</p>
+    </div>
+
+    <!-- Registration Inputs -->
+    <h2>Course Registration</h2>
+
+    <form>
+        <label>Student Name:</label><br>
+        <input type="text" placeholder="Enter your name"><br>
+
+        <label>Email:</label><br>
+        <input type="email" placeholder="Enter your email"><br>
+
+        <label>Select Course:</label><br>
+        <select>
+            <option>Web Development</option>
+            <option>Python Programming</option>
+            <option>Java Programming</option>
+        </select><br><br>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+    </form>
+
+    <!-- Link -->
+    <h2>Useful Link</h2>
+
+    <p>
+        Visit
+        <a href="https://www.w3schools.com">
+            W3Schools
+        </a>
+        to learn more about web development.
+    </p>
+
+</body>
+</html>
