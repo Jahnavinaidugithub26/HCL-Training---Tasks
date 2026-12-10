@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="logo">User<span>Hub</span></div>
+        <div class="header-text">User Management Dashboard</div>
+        <button id="refreshBtn" class="refresh-btn">↻ Refresh</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome-section">
+            <div>
+                <h1>User Management</h1>
+                <p>Manage, search and view user information.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-container">
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Male Users</p>
+                <h2 id="maleUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Female Users</p>
+                <h2 id="femaleUsers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Departments</p>
+                <h2 id="totalDepartments">0</h2>
+            </div>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="filter-section">
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by first or last name..."
+                >
+            </div>
+
+            <select id="genderFilter">
+                <option value="all">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <select id="ageFilter">
+                <option value="all">All Ages</option>
+                <option value="above">Above 30</option>
+                <option value="below">Below 30</option>
+            </select>
+
+            <select id="departmentFilter">
+                <option value="all">All Departments</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="default">Default Sorting</option>
+                <option value="name-asc">First Name (A-Z)</option>
+                <option value="name-desc">First Name (Z-A)</option>
+                <option value="age-asc">Age (Ascending)</option>
+                <option value="age-desc">Age (Descending)</option>
+            </select>
+
+        </section>
+
+        <!-- Department Statistics -->
+        <section class="department-section">
+            <h3>Department-wise User Count</h3>
+            <div id="departmentStats" class="department-stats">
+                Loading departments...
+            </div>
+        </section>
+
+        <!-- Users -->
+        <section class="users-section">
+            <div class="section-heading">
+                <h2>All Users</h2>
+                <p id="resultCount">Loading users...</p>
+            </div>
+
+            <div id="loadingMessage" class="message">
+                Loading users...
+            </div>
+
+            <div id="errorMessage" class="message error"></div>
+
+            <div id="usersContainer" class="users-container"></div>
+
+            <div id="emptyMessage" class="message">
+                No users found.
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prevBtn">Previous</button>
+                <span id="pageNumber">Page 1</span>
+                <button id="nextBtn">Next</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- User Details Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Day 6 JavaScript Practical Task | User Management Dashboard</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
