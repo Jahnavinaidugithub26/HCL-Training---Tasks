@@ -1,0 +1,39 @@
+.student-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+}
+
+.profile {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.student-card h3 {
+    color: #243b64;
+    margin-bottom: 12px;
+}
+
+.student-card p {
+    margin: 10px 0;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #243b64;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 12px;
+}

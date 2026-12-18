@@ -1,0 +1,21 @@
+.about {
+    padding: 60px;
+    min-height: 450px;
+    text-align: center;
+    background-color: #f1f5fc;
+}
+
+.about h1 {
+    color: #243b64;
+    margin-bottom: 25px;
+}
+
+.about h2 {
+    color: #3478c8;
+    margin-top: 25px;
+}
+
+.about p {
+    font-size: 18px;
+    line-height: 1.8;
+}

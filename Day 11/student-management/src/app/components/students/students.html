@@ -1,0 +1,51 @@
+<section class="students">
+
+    <h1>Our Students</h1>
+
+    <p>Explore our student details by department.</p>
+
+    <div class="filters">
+
+        <a routerLink="/students">All Students</a>
+
+        <a
+            [routerLink]="['/students']"
+            [queryParams]="{department: 'CSE'}">
+            CSE
+        </a>
+
+        <a
+            [routerLink]="['/students']"
+            [queryParams]="{department: 'ECE'}">
+            ECE
+        </a>
+
+        <a
+            [routerLink]="['/students']"
+            [queryParams]="{department: 'IT'}">
+            IT
+        </a>
+
+    </div>
+
+    <h3>
+        {{ selectedDepartment ? selectedDepartment + ' Students' : 'All Students' }}
+    </h3>
+
+    <div class="student-container">
+
+        @for (student of filteredStudents; track student.id) {
+
+            <app-student-card
+                [student]="student">
+            </app-student-card>
+
+        } @empty {
+
+            <p>No students found in this department.</p>
+
+        }
+
+    </div>
+
+</section>

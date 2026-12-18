@@ -1,0 +1,43 @@
+.details {
+    min-height: 500px;
+    padding: 50px;
+    text-align: center;
+    background-color: #f1f5fc;
+}
+
+.details-card {
+    max-width: 450px;
+    margin: auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.details-card img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.details-card h1 {
+    color: #243b64;
+    margin-bottom: 20px;
+}
+
+.details-card p {
+    margin: 15px;
+    font-size: 17px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #243b64;
+    color: white;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 5px;
+    text-decoration: none;
+}

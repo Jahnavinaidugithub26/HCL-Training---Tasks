@@ -1,0 +1,49 @@
+.students {
+    padding: 50px;
+    text-align: center;
+    background-color: #f1f5fc;
+    min-height: 500px;
+}
+
+.students h1 {
+    color: #243b64;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.filters {
+    margin: 25px 0;
+}
+
+.filters a {
+    display: inline-block;
+    background-color: #243b64;
+    color: white;
+    text-decoration: none;
+    padding: 10px 22px;
+    margin: 5px;
+    border-radius: 5px;
+}
+
+.filters a:hover {
+    background-color: #3478c8;
+}
+
+.student-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+    .student-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .student-container {
+        grid-template-columns: 1fr;
+    }
+}
