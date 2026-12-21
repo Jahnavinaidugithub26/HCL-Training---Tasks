@@ -1,0 +1,85 @@
+<div class="container mt-4">
+
+    <h2 class="text-primary">
+        Welcome, {{ user?.name }}!
+    </h2>
+
+    <p>
+        Welcome to your Employee Dashboard.
+    </p>
+
+    <div class="card p-4 mb-4">
+
+        <h3>Employee Profile</h3>
+
+        <p>
+            <strong>Name:</strong>
+            {{ user?.name }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user?.email }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ user?.role }}
+        </p>
+
+    </div>
+
+    <h3 class="mb-3">Assigned Tasks</h3>
+
+    <div class="row">
+
+        <div
+            class="col-md-6 mb-3"
+            *ngFor="let task of tasks"
+        >
+
+            <div class="card p-3">
+
+                <h5>{{ task.title }}</h5>
+
+                <p>Task ID: {{ task.id }}</p>
+
+                <div [ngSwitch]="task.status">
+
+                    <span
+                        *ngSwitchCase="'Pending'"
+                        class="badge bg-warning text-dark"
+                    >
+                        Pending
+                    </span>
+
+                    <span
+                        *ngSwitchCase="'In Progress'"
+                        class="badge bg-primary"
+                    >
+                        In Progress
+                    </span>
+
+                    <span
+                        *ngSwitchCase="'Completed'"
+                        class="badge bg-success"
+                    >
+                        Completed
+                    </span>
+
+                    <span
+                        *ngSwitchDefault
+                        class="badge bg-secondary"
+                    >
+                        Unknown Status
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

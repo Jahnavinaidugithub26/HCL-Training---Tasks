@@ -1,0 +1,23 @@
+<div class="container mt-4">
+
+    <h2 class="text-primary">
+        Welcome, Admin!
+    </h2>
+
+    <p>
+        You have successfully logged in as Administrator.
+    </p>
+
+    <div class="card bg-primary text-white p-4 mb-4">
+
+        <h4>Total Employees</h4>
+
+        <h1>{{ totalEmployees }}</h1>
+
+    </div>
+
+    <app-employee-list
+    (employeesChanged)="totalEmployees = $event"
+></app-employee-list>
+
+</div>

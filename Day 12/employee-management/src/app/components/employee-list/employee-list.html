@@ -1,0 +1,171 @@
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h3>Employee List</h3>
+
+        <button
+            class="btn btn-success"
+            (click)="addEmployee()"
+        >
+            + Add Employee
+        </button>
+
+    </div>
+
+    <!-- ADD / EDIT FORM -->
+
+    <div class="card p-4 mb-4" *ngIf="showForm">
+
+        <h4>
+            {{ isEditMode ? 'Edit Employee' : 'Add Employee' }}
+        </h4>
+
+        <form (ngSubmit)="saveEmployee()">
+
+            <div class="mb-3">
+
+                <label class="form-label">Employee Name</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    [(ngModel)]="employeeForm.name"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Email</label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    [(ngModel)]="employeeForm.email"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Department</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="department"
+                    [(ngModel)]="employeeForm.department"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Designation</label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="designation"
+                    [(ngModel)]="employeeForm.designation"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary me-2"
+            >
+                {{ isEditMode ? 'Update Employee' : 'Save Employee' }}
+            </button>
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="cancelForm()"
+            >
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- EMPLOYEE TABLE -->
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let employee of employees">
+
+                    <td>{{ employee.id }}</td>
+
+                    <td>{{ employee.name }}</td>
+
+                    <td>{{ employee.email }}</td>
+
+                    <td>{{ employee.department }}</td>
+
+                    <td>{{ employee.designation }}</td>
+
+                    <td>
+
+                        <button
+                            class="btn btn-primary btn-sm me-2"
+                            (click)="editEmployee(employee)"
+                        >
+                            Edit
+                        </button>
+
+                        <button
+                            class="btn btn-danger btn-sm"
+                            (click)="deleteEmployee(employee.id)"
+                        >
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                <tr *ngIf="employees.length === 0">
+
+                    <td colspan="6" class="text-center">
+                        No employees found!
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
