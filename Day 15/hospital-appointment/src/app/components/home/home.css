@@ -1,0 +1,12 @@
+.hero-section {
+  background: #eaf5f8;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.hospital-image {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 16px;
+}

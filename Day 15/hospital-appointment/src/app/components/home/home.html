@@ -1,0 +1,54 @@
+<div class="container py-5">
+  <div class="row align-items-center g-4 hero-section">
+    <div class="col-lg-6">
+      <span class="badge text-bg-info mb-3">
+        Healthcare Services
+      </span>
+
+      <h1 class="display-5 fw-bold text-primary">
+        Welcome to {{ hospitalName }}
+      </h1>
+
+      <p class="lead text-secondary">
+        {{ hospitalDescription }}
+      </p>
+
+      <button
+        class="btn btn-primary btn-lg mt-3"
+        type="button"
+        (click)="bookAppointment()">
+        Book Appointment
+      </button>
+    </div>
+
+    <div class="col-lg-6">
+      <img
+        [src]="hospitalImage"
+        alt="Modern hospital building"
+        class="img-fluid hospital-image shadow">
+    </div>
+  </div>
+
+  <div class="row g-3 mt-4">
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <h4 class="text-primary">Expert Doctors</h4>
+        <p class="mb-0">Consult experienced specialists.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <h4 class="text-primary">Departments</h4>
+        <p class="mb-0">Choose from five medical specialties.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 text-center p-4">
+        <h4 class="text-primary">Easy Booking</h4>
+        <p class="mb-0">Book and manage appointments online.</p>
+      </div>
+    </div>
+  </div>
+</div>

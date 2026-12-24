@@ -1,0 +1,17 @@
+.form-label {
+  font-weight: 600;
+}
+
+.card {
+  border: 0;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.form-control,
+.form-select {
+  min-height: 42px;
+}

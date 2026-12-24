@@ -1,0 +1,61 @@
+<section class="mt-4">
+  <h3 class="mb-3">Appointment List</h3>
+
+  <div class="card p-3 mb-3">
+    <div class="row g-3">
+
+      <div class="col-md-7">
+        <label for="search" class="form-label">
+          Search by Patient Name
+        </label>
+
+        <input
+          id="search"
+          type="text"
+          class="form-control"
+          placeholder="Enter patient name"
+          [(ngModel)]="searchText">
+      </div>
+
+      <div class="col-md-5">
+        <label for="filterDepartment" class="form-label">
+          Filter by Department
+        </label>
+
+        <select
+          id="filterDepartment"
+          class="form-select"
+          [(ngModel)]="selectedDepartment">
+
+          <option value="">All Departments</option>
+
+          <option
+            *ngFor="let dept of departments"
+            [value]="dept">
+            {{ dept }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <div
+    class="alert alert-warning"
+    *ngIf="filteredAppointments.length === 0">
+    No Appointments Found
+  </div>
+
+  <div class="row g-3">
+    <div
+      class="col-md-6 col-xl-4"
+      *ngFor="let appointment of filteredAppointments">
+
+      <app-appointment-card
+        [appointment]="appointment"
+        (cancelAppointment)="onCancelAppointment($event)">
+      </app-appointment-card>
+
+    </div>
+  </div>
+</section>

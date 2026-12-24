@@ -1,0 +1,34 @@
+<section class="mb-4">
+  <h3 class="mb-3">Appointment Summary</h3>
+
+  <div class="row g-3">
+
+    <div class="col-md-4">
+      <div class="card bg-primary text-white text-center p-3">
+        <h5>Total Appointments</h5>
+        <h2 class="fw-bold mb-0">
+          {{ totalAppointments }}
+        </h2>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card bg-success text-white text-center p-3">
+        <h5>Confirmed Appointments</h5>
+        <h2 class="fw-bold mb-0">
+          {{ confirmedAppointments }}
+        </h2>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card bg-danger text-white text-center p-3">
+        <h5>Cancelled Appointments</h5>
+        <h2 class="fw-bold mb-0">
+          {{ cancelledAppointments }}
+        </h2>
+      </div>
+    </div>
+
+  </div>
+</section>

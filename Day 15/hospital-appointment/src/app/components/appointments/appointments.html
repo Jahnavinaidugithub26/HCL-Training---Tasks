@@ -1,0 +1,51 @@
+<div class="container py-4">
+
+  <h1 class="text-primary fw-bold mb-4">
+    Appointment Management
+  </h1>
+
+  <app-appointment-summary
+    [appointments]="appointments">
+  </app-appointment-summary>
+
+  <div
+    class="alert alert-success alert-dismissible"
+    role="alert"
+    *ngIf="successMessage">
+
+    {{ successMessage }}
+
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      (click)="successMessage = ''">
+    </button>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      (click)="clearAppointmentForm()">
+      Clear Appointment Form
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      (click)="focusPatientName()">
+      Focus Patient Name
+    </button>
+  </div>
+
+  <app-appointment-form
+    (appointmentBooked)="addAppointment($event)">
+  </app-appointment-form>
+
+  <app-appointment-list
+    [appointments]="appointments"
+    (appointmentCancelled)="cancelAppointment($event)">
+  </app-appointment-list>
+
+</div>
