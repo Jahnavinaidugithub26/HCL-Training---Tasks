@@ -1,0 +1,9 @@
+.hero {
+  background: linear-gradient(135deg, #172554, #2563eb);
+  color: white;
+  padding: 100px 16px;
+}
+
+h1 {
+  font-weight: 700;
+}

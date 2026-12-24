@@ -1,0 +1,12 @@
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container d-flex flex-wrap gap-3">
+    <a class="navbar-brand" routerLink="/">TV Series Explorer</a>
+    <div class="d-flex gap-3">
+      <a class="nav-link text-light" routerLink="/"
+         [routerLinkActiveOptions]="{ exact: true }"
+         routerLinkActive="active">Home</a>
+      <a class="nav-link text-light" routerLink="/shows"
+         routerLinkActive="active">Shows</a>
+    </div>
+  </div>
+</nav>

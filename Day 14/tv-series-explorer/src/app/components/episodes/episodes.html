@@ -1,0 +1,45 @@
+<div class="container py-4">
+  <a class="btn btn-outline-secondary mb-3"
+     [routerLink]="['/shows', showId]">
+    Back to Show
+  </a>
+
+  <h2>Episodes</h2>
+
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+  </div>
+
+  <ng-container *ngIf="!loading && !error">
+    <p>Total episodes: {{ episodes.length }}</p>
+
+    <div class="mb-4">
+      <label for="season" class="form-label">Select Season</label>
+      <select id="season" class="form-select"
+              [(ngModel)]="selectedSeason"
+              (ngModelChange)="applyFilter()">
+        <option [ngValue]="0">All Seasons</option>
+        <option *ngFor="let season of seasons" [ngValue]="season">
+          Season {{ season }}
+        </option>
+      </select>
+    </div>
+
+    <p *ngIf="filteredEpisodes.length === 0">No episodes found.</p>
+
+    <div *ngFor="let episode of filteredEpisodes" class="card mb-3">
+      <div class="card-body">
+        <h5>{{ episode.name }}</h5>
+        <p>Season {{ episode.season }} | Episode {{ episode.number }}</p>
+        <p>Air date: {{ episode.airdate || 'Unknown' }}</p>
+        <div [innerHTML]="episode.summary || 'No summary available.'"></div>
+      </div>
+    </div>
+  </ng-container>
+</div>

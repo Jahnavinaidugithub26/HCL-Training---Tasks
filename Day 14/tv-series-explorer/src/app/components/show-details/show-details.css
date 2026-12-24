@@ -1,0 +1,14 @@
+.show-poster {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.375rem;
+}
+
+.card {
+  overflow: hidden;
+}
+
+h2 {
+  font-weight: 700;
+}

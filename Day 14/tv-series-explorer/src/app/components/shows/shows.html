@@ -1,0 +1,110 @@
+
+<div class="container py-4">
+  <h2 class="mb-4">Explore TV Shows</h2>
+
+  <form class="d-flex gap-2 mb-4" (ngSubmit)="loadShows()">
+    <input
+      class="form-control"
+      type="search"
+      name="search"
+      placeholder="Search TV shows"
+      [(ngModel)]="searchText"
+    />
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <label class="form-label" for="language">Language</label>
+      <select
+        id="language"
+        class="form-select"
+        [(ngModel)]="selectedLanguage"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="">All languages</option>
+        <option *ngFor="let language of languages" [value]="language">
+          {{ language }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label" for="genre">Genre</label>
+      <select
+        id="genre"
+        class="form-select"
+        [(ngModel)]="selectedGenre"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="">All genres</option>
+        <option *ngFor="let genre of genres" [value]="genre">
+          {{ genre }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label" for="status">Status</label>
+      <select
+        id="status"
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        (ngModelChange)="applyFilters()"
+      >
+        <option value="">All statuses</option>
+        <option *ngFor="let status of statuses" [value]="status">
+          {{ status }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label" for="rating">Minimum rating</label>
+      <select
+        id="rating"
+        class="form-select"
+        [(ngModel)]="minimumRating"
+        (ngModelChange)="applyFilters()"
+      >
+        <option [ngValue]="0">Any rating</option>
+        <option [ngValue]="5">5 and above</option>
+        <option [ngValue]="6">6 and above</option>
+        <option [ngValue]="7">7 and above</option>
+        <option [ngValue]="8">8 and above</option>
+        <option [ngValue]="9">9 and above</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn btn-outline-secondary mb-4" (click)="resetFilters()">
+    Reset Filters
+  </button>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">
+    {{ error }}
+    <button class="btn btn-sm btn-outline-danger ms-2" (click)="loadShows()">
+      Retry
+    </button>
+  </div>
+
+  <div *ngIf="!loading && !error && filteredShows.length === 0"
+       class="alert alert-info">
+    No shows found.
+  </div>
+
+  <div *ngIf="!loading && !error" class="row g-4">
+    <div
+      *ngFor="let show of filteredShows"
+      class="col-12 col-sm-6 col-lg-4 col-xl-3"
+    >
+      <app-show-card [show]="show"></app-show-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+import { Routes } from '@angular/router';
+import { Home } from './components/home/home';
+import { Shows } from './components/shows/shows';
+import { ShowDetails } from './components/show-details/show-details';
+import { Episodes } from './components/episodes/episodes';
+
+export const routes: Routes = [
+  { path: '', component: Home },
+  { path: 'shows', component: Shows },
+  { path: 'shows/:id/episodes', component: Episodes },
+  { path: 'shows/:id', component: ShowDetails },
+  { path: '**', redirectTo: '' }
+];
