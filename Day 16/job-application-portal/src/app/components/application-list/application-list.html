@@ -1,0 +1,59 @@
+<div class="container py-4">
+  <h1 class="mb-4">Submitted Applications</h1>
+
+  <div class="alert alert-success" *ngIf="message">{{ message }}</div>
+
+  <div class="card p-3 mb-4">
+    <div class="row g-3">
+      <div class="col-md-7">
+        <label for="search" class="form-label">Search Applicant</label>
+        <input id="search" class="form-control" [formControl]="search"
+          placeholder="Search by name">
+      </div>
+      <div class="col-md-5">
+        <label for="filter" class="form-label">Filter by Job Role</label>
+        <select id="filter" class="form-select" [formControl]="role">
+          <option value="">All Roles</option>
+          <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-warning" *ngIf="filtered.length === 0">
+    No Applications Found
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6" *ngFor="let app of filtered">
+      <div class="card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <h4>{{ app.personalInformation.fullName | titlecase }}</h4>
+          <span class="badge text-bg-primary">#{{ app.id }}</span>
+        </div>
+        <p>{{ app.personalInformation.email }}</p>
+        <p><strong>Qualification:</strong>
+          {{ app.educationalInformation.qualification }}</p>
+        <p><strong>Job Role:</strong>
+          {{ app.professionalInformation.jobRole }}</p>
+        <p><strong>Experience:</strong>
+          {{ app.professionalInformation.experienceType |
+             experience:app.professionalInformation.years }}</p>
+        <p><strong>Expected Salary:</strong>
+          {{ app.professionalInformation.salary | currency:'INR' }}</p>
+        <div class="mb-3">
+          <strong>Skills:</strong>
+          <span class="badge text-bg-secondary ms-1"
+            *ngFor="let skill of app.skills">{{ skill.name }}</span>
+        </div>
+        <div class="d-flex gap-2 mt-auto">
+          <a class="btn btn-primary" [routerLink]="['/applications', app.id]">
+            View Details
+          </a>
+          <button class="btn btn-outline-danger" type="button"
+            (click)="delete(app.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

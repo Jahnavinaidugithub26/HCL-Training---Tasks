@@ -1,0 +1,91 @@
+<p>application-details works!</p>
+<div class="container py-4">
+  <a routerLink="/applications" class="btn btn-outline-secondary mb-4">
+    Back to Applications
+  </a>
+
+  <ng-container *ngIf="application as app; else notFound">
+    <div class="card p-3 p-md-4">
+      <h1>{{ app.personalInformation.fullName | titlecase }}</h1>
+      <span class="badge text-bg-primary align-self-start mb-3">
+        Application #{{ app.id }}
+      </span>
+
+      <h4 class="section-title">Personal Information</h4>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <tbody>
+            <tr><th>Email</th><td>{{ app.personalInformation.email }}</td></tr>
+            <tr><th>Phone</th><td>{{ app.personalInformation.phone }}</td></tr>
+            <tr><th>Date of Birth</th><td>{{ app.personalInformation.dob | date:'mediumDate' }}</td></tr>
+            <tr><th>Gender</th><td>{{ app.personalInformation.gender }}</td></tr>
+            <tr><th>Address</th><td>{{ app.personalInformation.address }}</td></tr>
+            <tr><th>City</th><td>{{ app.personalInformation.city }}</td></tr>
+            <tr><th>PIN</th><td>{{ app.personalInformation.pin }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="section-title">Educational Information</h4>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <tbody>
+            <tr><th>Qualification</th><td>{{ app.educationalInformation.qualification }}</td></tr>
+            <tr><th>Specialization</th><td>{{ app.educationalInformation.specialization }}</td></tr>
+            <tr><th>College</th><td>{{ app.educationalInformation.college }}</td></tr>
+            <tr><th>Graduation Year</th><td>{{ app.educationalInformation.graduationYear }}</td></tr>
+            <tr><th>Percentage</th><td>{{ app.educationalInformation.percentage }}%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="section-title">Professional Information</h4>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <tbody>
+            <tr><th>Job Role</th><td>{{ app.professionalInformation.jobRole }}</td></tr>
+            <tr><th>Experience</th><td>
+              {{ app.professionalInformation.experienceType |
+                experience:app.professionalInformation.years }}
+            </td></tr>
+            <tr><th>Expected Salary</th><td>
+              {{ app.professionalInformation.salary | currency:'INR' }}
+            </td></tr>
+            <tr><th>Location</th><td>{{ app.professionalInformation.location }}</td></tr>
+            <tr *ngIf="app.professionalInformation.experienceType === 'Experienced'">
+              <th>Previous Company</th><td>{{ app.professionalInformation.previousCompany }}</td>
+            </tr>
+            <tr *ngIf="app.professionalInformation.experienceType === 'Experienced'">
+              <th>Notice Period</th><td>{{ app.professionalInformation.noticePeriod }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 class="section-title">Technical Skills</h4>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <span class="badge text-bg-success" *ngFor="let skill of app.skills">
+          {{ skill.name }} — {{ skill.level }}
+        </span>
+      </div>
+
+      <h4 class="section-title">Projects</h4>
+      <p *ngIf="app.projects.length === 0">No projects submitted.</p>
+      <div class="border rounded p-3 mb-3" *ngFor="let project of app.projects">
+        <h5>{{ project.title }}</h5>
+        <p><strong>Technologies:</strong> {{ project.technologies }}</p>
+        <p>{{ project.description }}</p>
+        <a *ngIf="project.github" [href]="project.github"
+          target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+
+      <h4 class="section-title">Account Information</h4>
+      <p>Username: {{ app.accountInformation.username }}</p>
+      <p>Terms accepted: {{ app.accountInformation.terms ? 'Yes' : 'No' }}</p>
+    </div>
+  </ng-container>
+
+  <ng-template #notFound>
+    <div class="alert alert-warning">Application not found.</div>
+  </ng-template>
+</div>
